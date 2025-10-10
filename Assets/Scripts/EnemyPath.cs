@@ -16,11 +16,17 @@ public class EnemyPath : MonoBehaviour
     public float delayUp = 4f;
     
     [SerializeField] private float currentTime = 0f;
+
+    void Start()
+    {
+        start = GameObject.FindGameObjectWithTag("Start").transform;    
+        end = GameObject.FindGameObjectWithTag("End").transform;
+    }
     
     void Update()
     {
         currentTime += Time.deltaTime;
-        float normalTime = currentTime/timeToFinish;
+        var normalTime = currentTime/timeToFinish;
 
         if (normalTime >= 1f)
         {
@@ -28,7 +34,7 @@ public class EnemyPath : MonoBehaviour
             return;
         }
         
-        Vector3 position = GetPositionAtTime(currentTime);
+        var position = GetPositionAtTime(currentTime);
         this.transform.position = position;
     }
 
@@ -36,41 +42,41 @@ public class EnemyPath : MonoBehaviour
     {
         if(!start || !end) return transform.position;
         
-        float startX = start.position.x;
-        float endX = end.position.x;
-        float totalX = endX - startX;
+        var startX = start.position.x;
+        var endX = end.position.x;
+        var totalX = endX - startX;
 
-        float enterX = startX + totalX * enterDistance;
-        float exitX = endX - totalX * exitDistance;
+        var enterX = startX + totalX * enterDistance;
+        var exitX = endX - totalX * exitDistance;
         
-        float totalFlatTime = delayDown + delayUp;
-        float curveDuration = timeToFinish - totalFlatTime;
+        var totalFlatTime = delayDown + delayUp;
+        var curveDuration = timeToFinish - totalFlatTime;
         
         float x, y;
         if (curveDuration <= Mathf.Epsilon)
         {
-            float flatTime = time / timeToFinish;
-            x = Mathf.Lerp(startX, endX, flatTime);
+            var moveTime = time / timeToFinish;
+            x = Mathf.Lerp(startX, endX, moveTime);
             y = start.position.y;
         }
         else if (time < delayDown)
         {
-            float flatTime = time / delayDown;
+            var flatTime = time / delayDown;
             
             x = Mathf.Lerp(startX, enterX, flatTime);
             y = start.position.y;
         }
         else if (time < delayDown + curveDuration)
         {
-            float curveTime = (time - delayDown) / curveDuration;
-            float totalDistanceX = end.position.x - start.position.x;
+            var curveTime = (time - delayDown) / curveDuration;
+            var totalDistanceX = end.position.x - start.position.x;
             
             x = Mathf.Lerp(enterX, exitX, curveTime);
             y = start.position.y + uDepth * Mathf.Sin(Mathf.PI * curveTime);
         }
         else
         {
-            float flatTime = (time - delayDown - curveDuration) / delayUp;
+            var flatTime = (time - delayDown - curveDuration) / delayUp;
             
             x = Mathf.Lerp(exitX, endX ,flatTime);
             y = start.position.y;
