@@ -84,8 +84,8 @@ public class EnemyPath : MonoBehaviour
         return new Vector3(x, y, start.position.z);
     }
 
-    private void Reset()
+    public void Die()
     {
-        currentTime = 0;
+        Destroy(gameObject);
     }
 }

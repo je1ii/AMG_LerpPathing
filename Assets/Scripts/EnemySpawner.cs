@@ -33,7 +33,7 @@ public class EnemySpawner : MonoBehaviour
             for (var i = 0; i < enemyPerWave; i++) // will spawn right no. of enemy per wave before moving on
             {
                 SpawnEnemy();
-                await Task.Delay(1000, token);
+                await Task.Delay(1500, token);
             }
             await Task.Delay(5000, token); // distance between enemy waves
         }
