@@ -60,7 +60,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: -977701423
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &6087490524988322365
@@ -119,6 +119,8 @@ MonoBehaviour:
   secondaryBar: {fileID: 5380239039303046965}
   maxHealth: 100
   timeToDrain: 0.2
+  regenRate: 5
+  regenDelay: 2
 --- !u!1 &885448078575483438
 GameObject:
   m_ObjectHideFlags: 0
@@ -205,6 +207,7 @@ GameObject:
   - component: {fileID: 8741785658809022157}
   - component: {fileID: 3317881001635432470}
   - component: {fileID: 6675045907503964068}
+  - component: {fileID: -3162499135278130424}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -221,9 +224,9 @@ Transform:
   m_GameObject: {fileID: 2369516070382500263}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6238697705113662495}
   m_Father: {fileID: 0}
@@ -272,15 +275,15 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1094605519
+  m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 6185129878258804697, guid: b32fca2f3340d9e4499c9e2786794705, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3.2, y: 0.82}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -307,6 +310,28 @@ MonoBehaviour:
   delayDown: 4
   delayUp: 4
   currentTime: 0
+--- !u!95 &-3162499135278130424
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2369516070382500263}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 17723ea4ad1d9724696d0405d4f771e1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2707220584481339964
 GameObject:
   m_ObjectHideFlags: 0

@@ -25,7 +25,7 @@ public class Turret : MonoBehaviour
         direction.Normalize();
         
         // converts direction -> radians -> degrees and then -90 to match sprite rotation
-        var targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+        var targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + 90f;
         
         // get current angle and smoothly matches targetAngle
         var currentAngle = transform.eulerAngles.z;
@@ -51,7 +51,7 @@ public class Turret : MonoBehaviour
     }
     
     private void FindTarget()
-    {
+    { 
         // checks active enemies and returns null if none
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         if (enemies.Length == 0)
