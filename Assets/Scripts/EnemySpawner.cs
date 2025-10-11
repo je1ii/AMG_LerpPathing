@@ -4,12 +4,12 @@ using System.Threading.Tasks;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject enemyPrefab;
-    public Transform spawnPoint;
-    public int enemyPerWave = 3;
-    public int maxEnemies = 6;
+    public GameObject enemyPrefab; // holds enemy prefab
+    public Transform spawnPoint; // spawn location of the enemy
+    public int enemyPerWave = 3; // number of enemy each wave
+    public int maxEnemies = 6; // number of enemy allowed to spawn 
     
-    private CancellationTokenSource _cts;
+    private CancellationTokenSource _cts; // control async/await after testing
 
     async void Start()
     {
@@ -18,7 +18,9 @@ public class EnemySpawner : MonoBehaviour
         await Task.Delay(2000, _cts.Token); // small delay at the start
         while(true) // will not stop spawn enemies atm
         {
-            var enemyCount = CountEnemies(); // will count the enemies in the scene 
+            // will count the enemies in the scene 
+            var enemyCount = CountEnemies(); 
+            
             if (enemyCount < maxEnemies) // check if it can spawn a wave again and limit number of enemies
             {
                 await SpawnWave(_cts.Token);
@@ -35,7 +37,8 @@ public class EnemySpawner : MonoBehaviour
                 SpawnEnemy();
                 await Task.Delay(1500, token);
             }
-            await Task.Delay(5000, token); // distance between enemy waves
+            // distance between enemy waves
+            await Task.Delay(5000, token); 
         }
     }
 
